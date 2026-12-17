@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meghrani Rajkumar Gani</title>
+  <style>
+    :root {
+      --bg: #f5ede4;
+      --text: #2c1d14;
+      --muted: #6b5040;
+      --border: #d4c0ae;
+      --link: #7c3f1c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1410;
+        --text: #efe5dc;
+        --muted: #bfa996;
+        --border: #4a382c;
+        --link: #d4a373;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem);
+      max-width: 42rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    header {
+      padding-bottom: 1.5rem;
+    }
+
+    #profile-photo {
+      display: none;
+      width: 4.5rem;
+      height: 4.5rem;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    #profile-photo.visible {
+      display: block;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    section {
+      border-top: 1px solid var(--border);
+      padding-block: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+
+    dt {
+      font-weight: 600;
+      margin-top: 0.65rem;
+    }
+
+    dt:first-child {
+      margin-top: 0;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 34rem) {
+      dl {
+        grid-template-columns: 10.5rem 1fr;
+        gap: 0.65rem 1.5rem;
+        align-items: baseline;
+      }
+
+      dt {
+        margin-top: 0;
+      }
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img id="profile-photo" src="photo.jpg" alt="Meghrani Rajkumar Gani" width="72" height="72">
+    <h1>Meghrani Rajkumar Gani</h1>
+    <p>CSE (AI &amp; ML) student in 3rd year at GSSSIETW, Mysore.</p>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <dl>
+        <dt>City</dt>
+        <dd>Mysore</dd>
+        <dt>Field</dt>
+        <dd>CSE (AI &amp; ML)</dd>
+      </dl>
+    </section>
+
+    <section id="work">
+      <h2>Work</h2>
+      <dl>
+        <dt>GSSSIETW, Mysore</dt>
+        <dd>B.Tech, 3rd year</dd>
+      </dl>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <dl>
+        <dt>GitHub Pull Request</dt>
+        <dd>Built a GitHub pull request.</dd>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <dl>
+        <dt>Email</dt>
+        <dd><a href="mailto:meghagani21@gmail.com">meghagani21@gmail.com</a></dd>
+        <dt>LinkedIn</dt>
+        <dd><a href="https://linkedin.com/megharani-gani" target="_blank" rel="noopener noreferrer">linkedin.com/megharani-gani</a></dd>
+      </dl>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var img = document.getElementById("profile-photo");
+      if (!img) return;
+      function show() {
+        if (img.naturalWidth > 0) {
+          img.classList.add("visible");
+        }
+      }
+      function hide() {
+        img.remove();
+      }
+      if (img.complete) {
+        if (img.naturalWidth > 0) show();
+        else hide();
+      } else {
+        img.addEventListener("load", show);
+        img.addEventListener("error", hide);
+      }
+    })();
+  </script>
+</body>
+</html>
